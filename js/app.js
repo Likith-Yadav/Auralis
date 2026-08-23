@@ -126,6 +126,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let allReleases = [
         {
+            tag_name: "3.0.0",
+            name: "Auralis v3.0.0",
+            published_at: "2026-08-23T18:30:00Z",
+            body: "### 🎵 Auralis v3.0.0 Release Notes\n- 🎨 **New Aesthetics & Branding**: Updated launcher icon and design refinements with smooth glassmorphism effects\n- ☁️ **Cloud Database Sync**: Upgraded cloud backup & sync infrastructure using Firebase Firestore for real-time stats and playlist management\n- 🔐 **Enhanced Authentication**: Streamlined Google Sign-In with automatic profile avatar synchronization\n- 🚀 **Playback & Engine Stability**: Fixed background playback service handling, audio focus transitions, and lockscreen media session stability\n- 🛠️ **Database & Performance Fixes**: Resolved Room SQLite WAL concurrency, improved image decoding performance, and reduced overall APK footprint",
+            assets: [
+                { name: "auralis-v3-release.apk", size: 13500000, browser_download_url: "https://www.dropbox.com/scl/fi/pgg3ra76egnh0mmihrau5/auralis-v3-release.apk?rlkey=u1scmkjbeh2rkzbmgd3069tru&st=anumwwtz&dl=0" }
+            ]
+        },
+        {
             tag_name: "2.0.0",
             name: "Auralis v2.0.0",
             published_at: "2026-08-15T18:00:00Z",
