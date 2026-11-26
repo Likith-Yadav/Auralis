@@ -56,8 +56,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 title = 'Album Link';
             }
         } else if (path.includes('/playlist')) {
+            const shareId = searchParams.get('shareId');
             const id = searchParams.get('id');
-            if (id) {
+            if (shareId) {
+                appDeepLink = `auralis://shared_playlist/${shareId}`;
+                intentLink = `intent://auralismusicapp.vercel.app/playlist?shareId=${shareId}#Intent;scheme=https;package=com.auralis.music;end`;
+                title = 'Shared Playlist';
+            } else if (id) {
                 appDeepLink = `auralis://online_playlist/${id}`;
                 intentLink = `intent://auralismusicapp.vercel.app/online_playlist/${id}#Intent;scheme=https;package=com.auralis.music;end`;
                 title = 'Playlist Link';
@@ -126,6 +131,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let allReleases = [
         {
+            tag_name: "4.0.0",
+            name: "Auralis v4.0.0",
+            published_at: "2026-11-26T23:00:00Z",
+            body: "### ✨ Auralis v4.0.0 Unified Release Notes\n- 🪟 **Echo-Glass Redesign**: Unified frosted Liquid Glass Home Carousel, Segmented Library, calm Explore grid, and uncluttered Echo Glass Player with all Auralis shape & theme customizations\n- 🎬 **In-App Video Playback & Music Flow Reels**: Play music videos right inside the player's `[Video]` tab and swipe through an adaptive Reels-like Music Flow feed tuned live from your liked tracks & playlists\n- 🔊 **Multi-Source Engine**: Cipher + PoToken + NewPipe + Piped + JossRed + Direct JioSaavn 320 kbps fallback for rock-solid playback and lyrics fetching\n- 📥 **Spotify & YouTube Playlist Importer + Friend Sharing**: Import unlimited tracks from playlist links and share songs or playlists via deep links\n- ☁️ **Silent Auto Google Drive Backup**: Automatic in-place Google Drive & cloud sync for Liked Songs, Playlists, and Listening Stats without restarting the app",
+            assets: [
+                { name: "auralis-v4.0.0-release.apk", size: 56121105, browser_download_url: "https://github.com/Likith-Yadav/Auralis-App/releases/download/v4.0.0/auralis-v4.0.0-release.apk" }
+            ]
+        },
+        {
             tag_name: "3.0.0",
             name: "Auralis v3.0.0",
             published_at: "2026-08-23T18:30:00Z",
@@ -188,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. GitHub Releases API Fetching
     async function fetchReleases() {
-        const url = "https://api.github.com/repos/Likith-Yadav/Auralis/releases";
+        const url = "https://api.github.com/repos/Likith-Yadav/Auralis-App/releases";
         try {
             const res = await fetch(url);
             if (res.ok) {
